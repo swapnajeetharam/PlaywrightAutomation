@@ -15,7 +15,7 @@ import { TIMEOUT } from 'node:dns';
  */
 export default defineConfig({
 //const config=({
-  testDir: './tests/Uibasictest.spec.js',
+  testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -26,10 +26,11 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   timeout:50000,
-  reporter:'html',
+ //reporter: [ ['list', { printSteps: true }]],
   expect:{
   timeout:50000,
   }, 
+  reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -37,8 +38,9 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     browserName: 'chromium',
-    headless:false,
-    trace:'on',
+    headless: false,
+    trace: 'retain-on-failure',
+    
    }
 });
 

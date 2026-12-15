@@ -170,7 +170,7 @@ test("child windows", async({browser})=>
 const context=await browser.newContext();
 const page=await context.newPage();
  await page.goto("https://rahulshettyacademy.com/loginpagePractise");
- const username= page.locator('#username');
+ 
  const doc_link=page.locator("[href*='documents-request']");
  
  //promise.all-returns an array

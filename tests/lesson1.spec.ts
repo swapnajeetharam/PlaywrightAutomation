@@ -4,12 +4,8 @@ test('Verify Example Domain homepage', async ({ page }) => {
 
     // Step 1: Open website
     //await page.goto('https://unsplash.com');
-    await page.goto('https://unsplash.com');
-    await page.pause();
-    
+    await page.goto('https://unsplash.com');    
     const actualTitle = await page.title();
-    await page.pause();
-
     console.log('Title is:', actualTitle);
 
     //Step 2: Verify page title

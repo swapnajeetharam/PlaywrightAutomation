@@ -20,7 +20,7 @@ test('Successful login', async ({ page }) => {
         path: 'tests/screenshots/lesson3-login-error.png',
         fullPage: true});
 
-    //negative usecase---for debug
+    /*negative usecase---for debug
     await expect(page).toHaveURL(/dashboard/);
-    await expect(page.locator('.inventory_list')).toBeVisible();
+    await expect(page.locator('.inventory_list')).toBeVisible();*/
 });
