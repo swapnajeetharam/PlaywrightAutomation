@@ -24,6 +24,15 @@ test("pop-up validations",async({page})=>{
     const textCheck = await framesPage.locator("h2").textContent();
 });
 //pending
-test.only("assingment",async({page})=>{
+test("assingment",async({page})=>{
 await page.goto('https://eventhub.rahulshettyacademy.com/events');
 });
+
+test("Screenshots and Visual comparision", async({ page })=>{
+    await page.goto('https://rahulshettyacademy.com/AutomationPractice/');
+    await expect(page.locator("#displayed-text")).toBeVisible();
+    await page.locator("#displayed-text").screenshot({path:'locator level screenshot.png'});
+    await page.locator("#hide-textbox").click();
+    await page.screenshot({path:'page level screenshot.png'});
+    await expect(page.locator("#displayed-text")).toBeHidden();
+})
