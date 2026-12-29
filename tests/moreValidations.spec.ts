@@ -22,6 +22,7 @@ test("pop-up validations",async({page})=>{
     const framesPage = page.frameLocator("#courses-iframe");
     await framesPage.locator("li a[href*='lifetime-access']:visible").click();
     const textCheck = await framesPage.locator("h2").textContent();
+    console.log(textCheck.split(" ")[1]);
 });
 //pending
 test("assingment",async({page})=>{

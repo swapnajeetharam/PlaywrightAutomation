@@ -14,7 +14,7 @@ export const custom_test = base.extend<MyFixtures>({*/
 
 
 //extending original test behviour with fixtures
-export const custom_test = base.extend<{ LoggedInPage: Page; createOrder: string }>({
+export const custom_test = base.extend<{ LoggedInPage: Page; createOrder: {orderID:string;token:string}; testDataForOrder: { productName: string; userEmail: string; password: string } }>({
     LoggedInPage: async({ browser }, use)=>{
     const context=await browser.newContext();
     const page=await context.newPage();
@@ -24,6 +24,9 @@ export const custom_test = base.extend<{ LoggedInPage: Page; createOrder: string
     await page.locator("input#login").click();
     await page.waitForLoadState("networkidle");
     await use(page);
+
+    //tear down- closing all the connections including DB , browser etc
+    await context.close();
 
     },
 
@@ -52,7 +55,16 @@ export const custom_test = base.extend<{ LoggedInPage: Page; createOrder: string
                 console.log(orderIDResponse);
                 orderID=  orderIDResponse.orders[0];
                 console.log(orderID);
-                await use(orderID);
+                await use({orderID,token});
+                //tear down
+                await apiContext.dispose();
+    },
+
+    //data
+    testDataForOrder:{
+        productName : 'ADIDAS ORIGINAL',
+        userEmail:'meerabaimom@gmail.com',
+        password:'Meera@123'
     }
 
 }

@@ -18,7 +18,7 @@ test("Browser context - login", async ({ browser })=>{
     //await page.waitForLoadState("networkidle");//waits untill all the service calls are made to ensure page is completly loaded
     //networkidle may not work in somecases, hence waitFor() is choosen, 
     // But waitFor works upon single element , but .card-body b return 8 element hence first() is added
-
+    await page.waitForLoadState("networkidle");
     await page.locator(".card-body b").first().waitFor();
     
     const titles =await page.locator(".card-body b").allTextContents();    
@@ -89,7 +89,7 @@ test("Browser context - login", async ({ browser })=>{
     console.log("successfully submitted an order",orderId)
     
     await page.locator("label[routerlink='/dashboard/myorders']").click();
-     await page.locator("tbody").waitFor();
+    await page.locator("tbody").waitFor();
     await expect(page.locator("h1.ng-star-inserted")).toHaveText("Your Orders");
     console.log("Your Orders title is verified");
 
